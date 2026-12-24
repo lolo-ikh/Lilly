@@ -301,7 +301,6 @@ sounds/                 optional meow.wav / meow.mp3
 docs/
   lilly.png             hero picture used at the top of this README
 tools/
-  make_readme_image.py  renders docs/lilly.png from Lilly's sprite frames
   slice_sprites.py      sheet slicer + debug_grid.png
   preview_frames.py     builds tools/preview.png (contact sheet of all animations)
   make_meow.py          generates the quiet fallback sounds/meow.wav
