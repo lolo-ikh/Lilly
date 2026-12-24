@@ -1,0 +1,1496 @@
+{
+  "source": "sprites/spritesheet.png",
+  "image_size": [
+    1536,
+    1024
+  ],
+  "grid_lines": {
+    "horizontal_centers": [],
+    "vertical_centers": []
+  },
+  "row_bands": [
+    [
+      19,
+      120
+    ],
+    [
+      135,
+      244
+    ],
+    [
+      256,
+      352
+    ],
+    [
+      362,
+      473
+    ],
+    [
+      489,
+      591
+    ],
+    [
+      600,
+      681
+    ],
+    [
+      689,
+      781
+    ],
+    [
+      782,
+      870
+    ],
+    [
+      891,
+      1013
+    ]
+  ],
+  "even_grid_reference": [
+    8,
+    10
+  ],
+  "target_frame": [
+    64,
+    64
+  ],
+  "scale": 0.3592814371257485,
+  "animations": {
+    "idle_sit": {
+      "expected": 6,
+      "actual": 6,
+      "folder": "sprites/frames/idle_sit",
+      "frames": [
+        {
+          "index": 0,
+          "file": "sprites/frames/idle_sit/frame_00.png",
+          "source_bbox": [
+            47,
+            18,
+            174,
+            121
+          ],
+          "main_bbox": [
+            48,
+            19,
+            173,
+            120
+          ],
+          "paste": [
+            9,
+            25
+          ],
+          "alpha_bbox": [
+            9,
+            25,
+            55,
+            62
+          ]
+        },
+        {
+          "index": 1,
+          "file": "sprites/frames/idle_sit/frame_01.png",
+          "source_bbox": [
+            242,
+            18,
+            371,
+            121
+          ],
+          "main_bbox": [
+            243,
+            19,
+            370,
+            120
+          ],
+          "paste": [
+            9,
+            25
+          ],
+          "alpha_bbox": [
+            9,
+            25,
+            56,
+            62
+          ]
+        },
+        {
+          "index": 2,
+          "file": "sprites/frames/idle_sit/frame_02.png",
+          "source_bbox": [
+            434,
+            18,
+            562,
+            121
+          ],
+          "main_bbox": [
+            435,
+            19,
+            561,
+            120
+          ],
+          "paste": [
+            9,
+            25
+          ],
+          "alpha_bbox": [
+            9,
+            25,
+            55,
+            62
+          ]
+        },
+        {
+          "index": 3,
+          "file": "sprites/frames/idle_sit/frame_03.png",
+          "source_bbox": [
+            622,
+            18,
+            754,
+            121
+          ],
+          "main_bbox": [
+            623,
+            19,
+            753,
+            120
+          ],
+          "paste": [
+            8,
+            25
+          ],
+          "alpha_bbox": [
+            8,
+            25,
+            56,
+            62
+          ]
+        },
+        {
+          "index": 4,
+          "file": "sprites/frames/idle_sit/frame_04.png",
+          "source_bbox": [
+            818,
+            18,
+            946,
+            121
+          ],
+          "main_bbox": [
+            819,
+            19,
+            945,
+            120
+          ],
+          "paste": [
+            9,
+            25
+          ],
+          "alpha_bbox": [
+            9,
+            25,
+            55,
+            62
+          ]
+        },
+        {
+          "index": 5,
+          "file": "sprites/frames/idle_sit/frame_05.png",
+          "source_bbox": [
+            1005,
+            18,
+            1138,
+            121
+          ],
+          "main_bbox": [
+            1006,
+            19,
+            1137,
+            120
+          ],
+          "paste": [
+            8,
+            25
+          ],
+          "alpha_bbox": [
+            8,
+            25,
+            56,
+            62
+          ]
+        }
+      ]
+    },
+    "walk_right": {
+      "expected": 6,
+      "actual": 6,
+      "folder": "sprites/frames/walk_right",
+      "frames": [
+        {
+          "index": 0,
+          "file": "sprites/frames/walk_right/frame_00.png",
+          "source_bbox": [
+            40,
+            134,
+            170,
+            245
+          ],
+          "main_bbox": [
+            41,
+            135,
+            169,
+            244
+          ],
+          "paste": [
+            9,
+            22
+          ],
+          "alpha_bbox": [
+            9,
+            22,
+            56,
+            62
+          ]
+        },
+        {
+          "index": 1,
+          "file": "sprites/frames/walk_right/frame_01.png",
+          "source_bbox": [
+            232,
+            134,
+            362,
+            245
+          ],
+          "main_bbox": [
+            233,
+            135,
+            361,
+            244
+          ],
+          "paste": [
+            9,
+            22
+          ],
+          "alpha_bbox": [
+            9,
+            22,
+            56,
+            62
+          ]
+        },
+        {
+          "index": 2,
+          "file": "sprites/frames/walk_right/frame_02.png",
+          "source_bbox": [
+            424,
+            134,
+            554,
+            245
+          ],
+          "main_bbox": [
+            425,
+            135,
+            553,
+            244
+          ],
+          "paste": [
+            9,
+            22
+          ],
+          "alpha_bbox": [
+            9,
+            22,
+            56,
+            62
+          ]
+        },
+        {
+          "index": 3,
+          "file": "sprites/frames/walk_right/frame_03.png",
+          "source_bbox": [
+            615,
+            134,
+            745,
+            245
+          ],
+          "main_bbox": [
+            616,
+            135,
+            744,
+            244
+          ],
+          "paste": [
+            9,
+            22
+          ],
+          "alpha_bbox": [
+            9,
+            22,
+            56,
+            62
+          ]
+        },
+        {
+          "index": 4,
+          "file": "sprites/frames/walk_right/frame_04.png",
+          "source_bbox": [
+            807,
+            134,
+            937,
+            245
+          ],
+          "main_bbox": [
+            808,
+            135,
+            936,
+            244
+          ],
+          "paste": [
+            9,
+            22
+          ],
+          "alpha_bbox": [
+            9,
+            22,
+            56,
+            62
+          ]
+        },
+        {
+          "index": 5,
+          "file": "sprites/frames/walk_right/frame_05.png",
+          "source_bbox": [
+            999,
+            134,
+            1129,
+            245
+          ],
+          "main_bbox": [
+            1000,
+            135,
+            1128,
+            244
+          ],
+          "paste": [
+            9,
+            22
+          ],
+          "alpha_bbox": [
+            9,
+            22,
+            56,
+            62
+          ]
+        }
+      ]
+    },
+    "run_right": {
+      "expected": 6,
+      "actual": 6,
+      "folder": "sprites/frames/run_right",
+      "frames": [
+        {
+          "index": 0,
+          "file": "sprites/frames/run_right/frame_00.png",
+          "source_bbox": [
+            44,
+            255,
+            193,
+            353
+          ],
+          "main_bbox": [
+            45,
+            256,
+            192,
+            352
+          ],
+          "paste": [
+            5,
+            27
+          ],
+          "alpha_bbox": [
+            5,
+            27,
+            59,
+            63
+          ]
+        },
+        {
+          "index": 1,
+          "file": "sprites/frames/run_right/frame_01.png",
+          "source_bbox": [
+            236,
+            255,
+            385,
+            352
+          ],
+          "main_bbox": [
+            237,
+            256,
+            384,
+            351
+          ],
+          "paste": [
+            5,
+            28
+          ],
+          "alpha_bbox": [
+            5,
+            28,
+            59,
+            63
+          ]
+        },
+        {
+          "index": 2,
+          "file": "sprites/frames/run_right/frame_02.png",
+          "source_bbox": [
+            428,
+            255,
+            577,
+            352
+          ],
+          "main_bbox": [
+            429,
+            256,
+            576,
+            351
+          ],
+          "paste": [
+            5,
+            28
+          ],
+          "alpha_bbox": [
+            5,
+            28,
+            59,
+            63
+          ]
+        },
+        {
+          "index": 3,
+          "file": "sprites/frames/run_right/frame_03.png",
+          "source_bbox": [
+            619,
+            255,
+            768,
+            352
+          ],
+          "main_bbox": [
+            620,
+            256,
+            767,
+            351
+          ],
+          "paste": [
+            5,
+            28
+          ],
+          "alpha_bbox": [
+            5,
+            28,
+            59,
+            63
+          ]
+        },
+        {
+          "index": 4,
+          "file": "sprites/frames/run_right/frame_04.png",
+          "source_bbox": [
+            811,
+            255,
+            961,
+            348
+          ],
+          "main_bbox": [
+            812,
+            256,
+            960,
+            347
+          ],
+          "paste": [
+            5,
+            29
+          ],
+          "alpha_bbox": [
+            5,
+            29,
+            59,
+            62
+          ]
+        },
+        {
+          "index": 5,
+          "file": "sprites/frames/run_right/frame_05.png",
+          "source_bbox": [
+            1003,
+            255,
+            1161,
+            343
+          ],
+          "main_bbox": [
+            1004,
+            256,
+            1160,
+            342
+          ],
+          "paste": [
+            4,
+            31
+          ],
+          "alpha_bbox": [
+            4,
+            31,
+            61,
+            63
+          ]
+        }
+      ]
+    },
+    "roll_over": {
+      "expected": 8,
+      "actual": 8,
+      "folder": "sprites/frames/roll_over",
+      "frames": [
+        {
+          "index": 0,
+          "file": "sprites/frames/roll_over/frame_00.png",
+          "source_bbox": [
+            31,
+            387,
+            184,
+            464
+          ],
+          "main_bbox": [
+            32,
+            388,
+            183,
+            463
+          ],
+          "paste": [
+            5,
+            35
+          ],
+          "alpha_bbox": [
+            5,
+            35,
+            60,
+            63
+          ]
+        },
+        {
+          "index": 1,
+          "file": "sprites/frames/roll_over/frame_01.png",
+          "source_bbox": [
+            223,
+            387,
+            375,
+            462
+          ],
+          "main_bbox": [
+            224,
+            388,
+            374,
+            461
+          ],
+          "paste": [
+            5,
+            35
+          ],
+          "alpha_bbox": [
+            5,
+            35,
+            60,
+            62
+          ]
+        },
+        {
+          "index": 2,
+          "file": "sprites/frames/roll_over/frame_02.png",
+          "source_bbox": [
+            415,
+            381,
+            567,
+            462
+          ],
+          "main_bbox": [
+            416,
+            382,
+            566,
+            461
+          ],
+          "paste": [
+            5,
+            33
+          ],
+          "alpha_bbox": [
+            5,
+            33,
+            60,
+            62
+          ]
+        },
+        {
+          "index": 3,
+          "file": "sprites/frames/roll_over/frame_03.png",
+          "source_bbox": [
+            610,
+            385,
+            757,
+            462
+          ],
+          "main_bbox": [
+            611,
+            386,
+            756,
+            461
+          ],
+          "paste": [
+            6,
+            35
+          ],
+          "alpha_bbox": [
+            6,
+            36,
+            59,
+            63
+          ]
+        },
+        {
+          "index": 4,
+          "file": "sprites/frames/roll_over/frame_04.png",
+          "source_bbox": [
+            802,
+            386,
+            947,
+            462
+          ],
+          "main_bbox": [
+            803,
+            387,
+            946,
+            461
+          ],
+          "paste": [
+            6,
+            35
+          ],
+          "alpha_bbox": [
+            6,
+            35,
+            58,
+            63
+          ]
+        },
+        {
+          "index": 5,
+          "file": "sprites/frames/roll_over/frame_05.png",
+          "source_bbox": [
+            987,
+            379,
+            1139,
+            462
+          ],
+          "main_bbox": [
+            988,
+            380,
+            1138,
+            461
+          ],
+          "paste": [
+            5,
+            33
+          ],
+          "alpha_bbox": [
+            5,
+            33,
+            60,
+            63
+          ]
+        },
+        {
+          "index": 6,
+          "file": "sprites/frames/roll_over/frame_06.png",
+          "source_bbox": [
+            1181,
+            362,
+            1293,
+            474
+          ],
+          "main_bbox": [
+            1182,
+            363,
+            1292,
+            473
+          ],
+          "paste": [
+            12,
+            22
+          ],
+          "alpha_bbox": [
+            12,
+            22,
+            53,
+            63
+          ]
+        },
+        {
+          "index": 7,
+          "file": "sprites/frames/roll_over/frame_07.png",
+          "source_bbox": [
+            1357,
+            361,
+            1467,
+            474
+          ],
+          "main_bbox": [
+            1358,
+            362,
+            1466,
+            473
+          ],
+          "paste": [
+            12,
+            22
+          ],
+          "alpha_bbox": [
+            12,
+            22,
+            52,
+            63
+          ]
+        }
+      ]
+    },
+    "meow": {
+      "expected": 4,
+      "actual": 4,
+      "folder": "sprites/frames/meow",
+      "frames": [
+        {
+          "index": 0,
+          "file": "sprites/frames/meow/frame_00.png",
+          "source_bbox": [
+            50,
+            488,
+            158,
+            592
+          ],
+          "main_bbox": [
+            51,
+            489,
+            157,
+            591
+          ],
+          "paste": [
+            13,
+            25
+          ],
+          "alpha_bbox": [
+            13,
+            25,
+            52,
+            63
+          ]
+        },
+        {
+          "index": 1,
+          "file": "sprites/frames/meow/frame_01.png",
+          "source_bbox": [
+            242,
+            488,
+            350,
+            592
+          ],
+          "main_bbox": [
+            243,
+            489,
+            349,
+            591
+          ],
+          "paste": [
+            13,
+            25
+          ],
+          "alpha_bbox": [
+            13,
+            25,
+            52,
+            63
+          ]
+        },
+        {
+          "index": 2,
+          "file": "sprites/frames/meow/frame_02.png",
+          "source_bbox": [
+            435,
+            488,
+            553,
+            592
+          ],
+          "main_bbox": [
+            436,
+            489,
+            532,
+            591
+          ],
+          "paste": [
+            14,
+            25
+          ],
+          "alpha_bbox": [
+            14,
+            25,
+            56,
+            63
+          ]
+        },
+        {
+          "index": 3,
+          "file": "sprites/frames/meow/frame_03.png",
+          "source_bbox": [
+            621,
+            488,
+            732,
+            592
+          ],
+          "main_bbox": [
+            622,
+            489,
+            731,
+            591
+          ],
+          "paste": [
+            12,
+            25
+          ],
+          "alpha_bbox": [
+            13,
+            25,
+            52,
+            63
+          ]
+        }
+      ]
+    },
+    "sleep": {
+      "expected": 4,
+      "actual": 4,
+      "folder": "sprites/frames/sleep",
+      "frames": [
+        {
+          "index": 0,
+          "file": "sprites/frames/sleep/frame_00.png",
+          "source_bbox": [
+            40,
+            608,
+            165,
+            682
+          ],
+          "main_bbox": [
+            41,
+            609,
+            164,
+            681
+          ],
+          "paste": [
+            10,
+            36
+          ],
+          "alpha_bbox": [
+            11,
+            36,
+            55,
+            63
+          ]
+        },
+        {
+          "index": 1,
+          "file": "sprites/frames/sleep/frame_01.png",
+          "source_bbox": [
+            231,
+            608,
+            357,
+            682
+          ],
+          "main_bbox": [
+            232,
+            609,
+            356,
+            681
+          ],
+          "paste": [
+            9,
+            36
+          ],
+          "alpha_bbox": [
+            9,
+            36,
+            55,
+            63
+          ]
+        },
+        {
+          "index": 2,
+          "file": "sprites/frames/sleep/frame_02.png",
+          "source_bbox": [
+            423,
+            608,
+            549,
+            682
+          ],
+          "main_bbox": [
+            424,
+            609,
+            548,
+            681
+          ],
+          "paste": [
+            9,
+            36
+          ],
+          "alpha_bbox": [
+            10,
+            36,
+            55,
+            63
+          ]
+        },
+        {
+          "index": 3,
+          "file": "sprites/frames/sleep/frame_03.png",
+          "source_bbox": [
+            612,
+            599,
+            756,
+            682
+          ],
+          "main_bbox": [
+            613,
+            609,
+            739,
+            681
+          ],
+          "paste": [
+            9,
+            33
+          ],
+          "alpha_bbox": [
+            10,
+            33,
+            61,
+            63
+          ]
+        }
+      ]
+    },
+    "lick_paw": {
+      "expected": 6,
+      "actual": 6,
+      "folder": "sprites/frames/lick_paw",
+      "frames": [
+        {
+          "index": 0,
+          "file": "sprites/frames/lick_paw/frame_00.png",
+          "source_bbox": [
+            47,
+            689,
+            167,
+            782
+          ],
+          "main_bbox": [
+            48,
+            690,
+            166,
+            781
+          ],
+          "paste": [
+            10,
+            29
+          ],
+          "alpha_bbox": [
+            10,
+            29,
+            53,
+            63
+          ]
+        },
+        {
+          "index": 1,
+          "file": "sprites/frames/lick_paw/frame_01.png",
+          "source_bbox": [
+            239,
+            689,
+            359,
+            782
+          ],
+          "main_bbox": [
+            240,
+            690,
+            358,
+            781
+          ],
+          "paste": [
+            10,
+            29
+          ],
+          "alpha_bbox": [
+            10,
+            29,
+            53,
+            63
+          ]
+        },
+        {
+          "index": 2,
+          "file": "sprites/frames/lick_paw/frame_02.png",
+          "source_bbox": [
+            430,
+            688,
+            551,
+            782
+          ],
+          "main_bbox": [
+            431,
+            689,
+            550,
+            781
+          ],
+          "paste": [
+            10,
+            29
+          ],
+          "alpha_bbox": [
+            10,
+            29,
+            54,
+            63
+          ]
+        },
+        {
+          "index": 3,
+          "file": "sprites/frames/lick_paw/frame_03.png",
+          "source_bbox": [
+            622,
+            688,
+            742,
+            782
+          ],
+          "main_bbox": [
+            623,
+            689,
+            741,
+            781
+          ],
+          "paste": [
+            10,
+            29
+          ],
+          "alpha_bbox": [
+            10,
+            30,
+            53,
+            63
+          ]
+        },
+        {
+          "index": 4,
+          "file": "sprites/frames/lick_paw/frame_04.png",
+          "source_bbox": [
+            808,
+            688,
+            929,
+            782
+          ],
+          "main_bbox": [
+            809,
+            689,
+            928,
+            781
+          ],
+          "paste": [
+            10,
+            29
+          ],
+          "alpha_bbox": [
+            10,
+            29,
+            54,
+            63
+          ]
+        },
+        {
+          "index": 5,
+          "file": "sprites/frames/lick_paw/frame_05.png",
+          "source_bbox": [
+            995,
+            688,
+            1120,
+            782
+          ],
+          "main_bbox": [
+            996,
+            689,
+            1119,
+            781
+          ],
+          "paste": [
+            10,
+            29
+          ],
+          "alpha_bbox": [
+            10,
+            29,
+            55,
+            62
+          ]
+        }
+      ]
+    },
+    "pounce": {
+      "expected": 6,
+      "actual": 6,
+      "folder": "sprites/frames/pounce",
+      "frames": [
+        {
+          "index": 0,
+          "file": "sprites/frames/pounce/frame_00.png",
+          "source_bbox": [
+            41,
+            798,
+            176,
+            871
+          ],
+          "main_bbox": [
+            42,
+            799,
+            175,
+            870
+          ],
+          "paste": [
+            8,
+            36
+          ],
+          "alpha_bbox": [
+            8,
+            36,
+            57,
+            63
+          ]
+        },
+        {
+          "index": 1,
+          "file": "sprites/frames/pounce/frame_01.png",
+          "source_bbox": [
+            237,
+            797,
+            375,
+            871
+          ],
+          "main_bbox": [
+            238,
+            798,
+            374,
+            870
+          ],
+          "paste": [
+            7,
+            36
+          ],
+          "alpha_bbox": [
+            8,
+            36,
+            57,
+            63
+          ]
+        },
+        {
+          "index": 2,
+          "file": "sprites/frames/pounce/frame_02.png",
+          "source_bbox": [
+            423,
+            795,
+            572,
+            871
+          ],
+          "main_bbox": [
+            424,
+            796,
+            571,
+            870
+          ],
+          "paste": [
+            5,
+            35
+          ],
+          "alpha_bbox": [
+            6,
+            35,
+            59,
+            63
+          ]
+        },
+        {
+          "index": 3,
+          "file": "sprites/frames/pounce/frame_03.png",
+          "source_bbox": [
+            625,
+            794,
+            791,
+            871
+          ],
+          "main_bbox": [
+            626,
+            795,
+            790,
+            870
+          ],
+          "paste": [
+            2,
+            35
+          ],
+          "alpha_bbox": [
+            2,
+            36,
+            62,
+            63
+          ]
+        },
+        {
+          "index": 4,
+          "file": "sprites/frames/pounce/frame_04.png",
+          "source_bbox": [
+            839,
+            794,
+            1001,
+            871
+          ],
+          "main_bbox": [
+            840,
+            795,
+            1000,
+            870
+          ],
+          "paste": [
+            3,
+            35
+          ],
+          "alpha_bbox": [
+            4,
+            35,
+            62,
+            63
+          ]
+        },
+        {
+          "index": 5,
+          "file": "sprites/frames/pounce/frame_05.png",
+          "source_bbox": [
+            1071,
+            781,
+            1221,
+            861
+          ],
+          "main_bbox": [
+            1072,
+            782,
+            1220,
+            860
+          ],
+          "paste": [
+            5,
+            34
+          ],
+          "alpha_bbox": [
+            6,
+            35,
+            59,
+            63
+          ]
+        }
+      ]
+    },
+    "happy": {
+      "expected": 4,
+      "actual": 4,
+      "folder": "sprites/frames/happy",
+      "frames": [
+        {
+          "index": 0,
+          "file": "sprites/frames/happy/frame_00.png",
+          "source_bbox": [
+            46,
+            890,
+            168,
+            1007
+          ],
+          "main_bbox": [
+            47,
+            891,
+            157,
+            1006
+          ],
+          "paste": [
+            12,
+            20
+          ],
+          "alpha_bbox": [
+            12,
+            20,
+            56,
+            62
+          ]
+        },
+        {
+          "index": 1,
+          "file": "sprites/frames/happy/frame_01.png",
+          "source_bbox": [
+            235,
+            890,
+            362,
+            1007
+          ],
+          "main_bbox": [
+            236,
+            891,
+            348,
+            1006
+          ],
+          "paste": [
+            12,
+            20
+          ],
+          "alpha_bbox": [
+            12,
+            20,
+            58,
+            62
+          ]
+        },
+        {
+          "index": 2,
+          "file": "sprites/frames/happy/frame_02.png",
+          "source_bbox": [
+            428,
+            890,
+            556,
+            1007
+          ],
+          "main_bbox": [
+            429,
+            891,
+            540,
+            1006
+          ],
+          "paste": [
+            12,
+            20
+          ],
+          "alpha_bbox": [
+            12,
+            20,
+            58,
+            62
+          ]
+        },
+        {
+          "index": 3,
+          "file": "sprites/frames/happy/frame_03.png",
+          "source_bbox": [
+            618,
+            890,
+            747,
+            1007
+          ],
+          "main_bbox": [
+            619,
+            891,
+            732,
+            1006
+          ],
+          "paste": [
+            11,
+            20
+          ],
+          "alpha_bbox": [
+            11,
+            20,
+            58,
+            62
+          ]
+        }
+      ]
+    },
+    "sit_look_up": {
+      "expected": 2,
+      "actual": 2,
+      "folder": "sprites/frames/sit_look_up",
+      "frames": [
+        {
+          "index": 0,
+          "file": "sprites/frames/sit_look_up/frame_00.png",
+          "source_bbox": [
+            870,
+            890,
+            979,
+            1014
+          ],
+          "main_bbox": [
+            871,
+            891,
+            978,
+            1013
+          ],
+          "paste": [
+            12,
+            18
+          ],
+          "alpha_bbox": [
+            13,
+            18,
+            52,
+            63
+          ]
+        },
+        {
+          "index": 1,
+          "file": "sprites/frames/sit_look_up/frame_01.png",
+          "source_bbox": [
+            1032,
+            890,
+            1140,
+            1014
+          ],
+          "main_bbox": [
+            1033,
+            891,
+            1139,
+            1013
+          ],
+          "paste": [
+            13,
+            18
+          ],
+          "alpha_bbox": [
+            13,
+            18,
+            52,
+            63
+          ]
+        }
+      ]
+    }
+  },
+  "magenta_pixels_remaining": {
+    "idle_sit": 0,
+    "walk_right": 0,
+    "run_right": 0,
+    "roll_over": 0,
+    "meow": 0,
+    "sleep": 0,
+    "lick_paw": 0,
+    "pounce": 0,
+    "happy": 0,
+    "sit_look_up": 0
+  },
+  "fringe_pixels_cleaned": 5314,
+  "warnings": []
+}

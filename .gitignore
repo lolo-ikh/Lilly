@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Runtime state (created while Lilly runs)
+data/
+logs/
+notes/
+*.log
+
+# Tool debug output
+tools/debug_grid.png
+tools/preview.png
+tools/screenshot_taskbar.png

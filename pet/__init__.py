@@ -1,0 +1,1 @@
+"""Lilly desktop pet package."""

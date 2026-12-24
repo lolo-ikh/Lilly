@@ -1,0 +1,7 @@
+# Lilly
+PySide6>=6.6
+
+# Sprite slicer and verification tools
+Pillow>=10.0
+numpy>=1.24
+scipy>=1.10
