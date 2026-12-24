@@ -1,6 +1,6 @@
 # Lilly — a pixel cat on your taskbar
 
-![Lilly, a pink pixel cat on the taskbar](docs/lilly.png)
+![Lilly, a pink pixel cat on the taskbar](docs/lilly-hero.png)
 
 Lilly is a tiny pixel-art cat who lives on the taskbar line at the bottom of
 your desktop. She has a transparent, borderless, always-on-top window, follows
@@ -299,7 +299,7 @@ sprites/
   frames/               sliced frames + layout.json
 sounds/                 optional meow.wav / meow.mp3
 docs/
-  lilly.png             hero picture used at the top of this README
+  lilly-hero.png        hero picture used at the top of this README
 tools/
   slice_sprites.py      sheet slicer + debug_grid.png
   preview_frames.py     builds tools/preview.png (contact sheet of all animations)
