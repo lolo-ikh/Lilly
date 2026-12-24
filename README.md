@@ -89,12 +89,15 @@ the taskbar and let go — she always drops back onto the line.
   sleeps quietly during focus, shows the countdown in her bubble/tooltip, then
   wakes, meows and says “Break time!” with a sound. Finished sessions count
   toward her stats.
-- **Quick helpers**: full-screen or drag-selected screenshots are saved to
-  `Pictures\Lilly Screenshots\`, copied to the clipboard, and offered in a
-  folder-open prompt; Lilly hides herself during capture and flashes like a
-  camera. Quick notes autosave to `notes\notes.md` with a new-note button and a
-  recent list. Three harmless favourites (Downloads, Notepad, example.com) open
-  from the toolbox/menu.
+- **Quick helpers**: full-screen or drag-selected screenshots open in a pink
+  preview window so you can see the image first, then choose **Save**,
+  **Save & open folder**, or **Don't save**. Saving writes to
+  `Pictures\Lilly Screenshots\` and copies to the clipboard; discarding writes
+  nothing and Lilly stays right there on the taskbar. She hides herself only
+  during the actual grab and flashes like a camera when she saves. Quick notes
+  autosave to `notes\notes.md` with a new-note button and a recent list. Three
+  harmless favourites (Downloads, Notepad, example.com) open from the
+  toolbox/menu.
 - **A tiny stats game**: Happiness, Hunger (fullness) and Energy are saved in
   `data\stats.json`, decay gently while she runs and only a little while she is
   closed (never to zero). Pet her for the happy sprite's hearts and purrs; good habits feed her —
@@ -115,7 +118,7 @@ the taskbar and let go — she always drops back onto the line.
 | Move the mouse down near her | She plays (pounce, swat, roll over, …) |
 | Toolbox / menu → Clean up | Background scan, file preview dialog, then real deletion after **Clean** with a munching effect |
 | Toolbox / menu → Focus / break / stop | Focus timer, short break or stop; optional Pomodoro long breaks |
-| Toolbox / menu → Screenshot / Select region | Full screen or drag-selected region with Esc to cancel; Lilly reappears right after |
+| Toolbox / menu → Screenshot / Select region | Pink preview with Save / Save & open folder / Don't save (Esc cancels); Lilly stays visible either way |
 | Toolbox / menu → Notes | Always-on-top pink autosaving notepad |
 | Toolbox / menu → Favorites | Direct buttons for each configured folder/app/site |
 | Toolbox / menu → Stats / Feed me | Pink stats panel or the feeding explanation |

@@ -100,7 +100,9 @@ def main() -> int:
     app = QApplication([sys.argv[0]])
     app.setApplicationName(APP_NAME)
     app.setApplicationDisplayName(APP_NAME)
-    app.setQuitOnLastWindowClosed(True)
+    # Lilly is a desktop companion: closing a dialog (e.g. dismissing a
+    # screenshot preview) must never end the app. Only Quit or --selftest do.
+    app.setQuitOnLastWindowClosed(False)
 
     config = load_config(args.config)
     sprites = SpriteLibrary(config)

@@ -5,8 +5,10 @@ first, and lets Lilly stay visible on the taskbar.
 """
 from __future__ import annotations
 
+from pathlib import Path
+
 from PySide6.QtCore import QEvent, QPoint, Qt
-from PySide6.QtGui import QGuiApplication, QKeyEvent, QMouseEvent
+from PySide6.QtGui import QGuiApplication, QImage, QKeyEvent, QMouseEvent, QPixmap
 from PySide6.QtWidgets import (
     QApplication,
     QDialog,
@@ -19,7 +21,7 @@ from PySide6.QtWidgets import (
 )
 
 from .helpers import open_favorite
-from .theme import apply_pink_theme
+from .theme import PINK_BORDER, PINK_FIELD_BG, apply_pink_theme
 
 CATEGORY_LABELS = {
     "temp": "temp files",
@@ -247,3 +249,80 @@ class CleanupDialog(QDialog):
         if not lines:
             lines.append("(nothing to preview)")
         preview.addItems(lines)
+
+
+class ScreenshotPreviewDialog(QDialog):
+    """Pink preview of a screenshot with Save / Save & open folder / Don't save.
+
+    Nothing is written to disk until the user chooses one of the Save buttons.
+    Dismissing the dialog (Don't save, Esc or the x button) leaves Lilly
+    running and visible.
+    """
+
+    def __init__(self, image: QImage, parent=None) -> None:
+        super().__init__(parent)
+        self.image = image
+        self.choice = "discard"  # "save", "save_open", or "discard"
+        self.setWindowTitle("Lilly's screenshot")
+        self.setWindowFlags(Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Dialog)
+        apply_pink_theme(self)
+        self.setFixedWidth(580)
+
+        title = QLabel("Lilly's screenshot", self)
+        title.setObjectName("title")
+        info = QLabel(
+            f"{image.width()} x {image.height()} px - "
+            "Save it to Pictures\\Lilly Screenshots (and copy to clipboard), or discard:"
+        )
+        info.setWordWrap(True)
+
+        scaled = image.scaled(540, 340, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+        preview = QLabel(self)
+        preview.setPixmap(QPixmap.fromImage(scaled))
+        preview.setAlignment(Qt.AlignCenter)
+        preview.setStyleSheet(
+            f"border: 2px solid {PINK_BORDER}; background: {PINK_FIELD_BG}; padding: 2px;"
+        )
+
+        save_btn = QPushButton("Save", self)
+        save_btn.setObjectName("primary")
+        save_btn.clicked.connect(lambda: self._choose("save"))
+        save_open_btn = QPushButton("Save and open folder", self)
+        save_open_btn.clicked.connect(lambda: self._choose("save_open"))
+        discard_btn = QPushButton("Don't save", self)
+        discard_btn.clicked.connect(lambda: self._choose("discard"))
+
+        buttons = QHBoxLayout()
+        buttons.setSpacing(6)
+        buttons.addWidget(save_btn)
+        buttons.addWidget(save_open_btn)
+        buttons.addWidget(discard_btn)
+
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(10, 10, 10, 10)
+        layout.setSpacing(7)
+        layout.addWidget(title)
+        layout.addWidget(info)
+        layout.addWidget(preview)
+        layout.addLayout(buttons)
+
+    def _choose(self, choice: str) -> None:
+        self.choice = choice
+        if choice == "discard":
+            self.reject()
+        else:
+            self.accept()
+
+    def reject(self) -> None:
+        self.choice = "discard"
+        super().reject()
+
+    def place_near(self, point: QPoint) -> None:
+        screen = QGuiApplication.screenAt(point) or QGuiApplication.primaryScreen()
+        if screen is None:
+            self.move(point.x() + 16, point.y() - self.height() - 12)
+            return
+        area = screen.availableGeometry()
+        x = max(area.left() + 6, min(point.x() - self.width() // 2, area.right() - self.width() - 6))
+        y = max(area.top() + 6, min(point.y() - self.height() - 16, area.bottom() - self.height() - 6))
+        self.move(x, y)

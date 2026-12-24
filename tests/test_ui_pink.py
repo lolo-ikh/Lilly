@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
+from PySide6.QtCore import QTimer  # noqa: E402
 from PySide6.QtWidgets import QApplication, QLabel, QListWidget, QPushButton  # noqa: E402
 
 from pet.behavior import PetBrain  # noqa: E402
@@ -22,7 +23,7 @@ from pet.sound import SoundPlayer  # noqa: E402
 from pet.sprites import SpriteLibrary  # noqa: E402
 from pet.stats import StatsStore  # noqa: E402
 from pet.theme import PINK_BG, PINK_BORDER  # noqa: E402
-from pet.toolbox import CleanupDialog, ToolboxPopup, human_bytes  # noqa: E402
+from pet.toolbox import CleanupDialog, ScreenshotPreviewDialog, ToolboxPopup, human_bytes  # noqa: E402
 from pet.window import PetWindow  # noqa: E402
 
 
@@ -173,6 +174,55 @@ class PinkUITests(unittest.TestCase):
             path = helpers.capture_full(win)
             self.assertTrue(path.exists())
             self.assertTrue(win.isVisible(), "Lilly disappeared after screenshot")
+            win.close()
+
+    def _click_preview_button(self, label: str) -> None:
+        def run() -> None:
+            for w in QApplication.topLevelWidgets():
+                if isinstance(w, ScreenshotPreviewDialog) and w.isVisible():
+                    self.assertIn(PINK_BG, w.styleSheet())
+                    for button in w.findChildren(QPushButton):
+                        if button.text() == label:
+                            button.click()
+                            return
+            self.fail(f"preview dialog button {label} did not appear")
+
+        QTimer.singleShot(250, run)
+
+    def test_preview_discard_and_save_keep_lilly_visible(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            cfg = load_config()
+            shots = Path(td) / "shots"
+            stats = StatsStore(cfg, data_dir=Path(td))
+            helpers = Helpers(cfg, stats)
+            helpers.screenshot_setting = str(shots)
+            brain = PetBrain(cfg, stats=stats)
+            win = PetWindow(
+                cfg,
+                SpriteLibrary(cfg),
+                brain,
+                SoundPlayer(cfg["sound"]),
+                stats=stats,
+                helpers=helpers,
+            )
+            win.show()
+            self.app.processEvents()
+
+            # Discard: nothing saved and Lilly stays on the taskbar.
+            self._click_preview_button("Don't save")
+            win._action_screenshot_full()
+            self.assertEqual(brain.bubble_text, "No screenshot saved.")
+            self.assertTrue(win.isVisible(), "Lilly disappeared after discarding")
+            self.assertFalse(shots.exists(), "discarded screenshot was written to disk")
+
+            # Save: file written, counter incremented, Lilly still visible.
+            self._click_preview_button("Save")
+            win._action_screenshot_full()
+            self.assertEqual(brain.bubble_text, "Got it!")
+            self.assertTrue(win.isVisible(), "Lilly disappeared after saving")
+            saved = list(shots.glob("Lilly_*.png"))
+            self.assertEqual(len(saved), 1)
+            self.assertEqual(stats.counters.get("screenshots"), 1)
             win.close()
 
 

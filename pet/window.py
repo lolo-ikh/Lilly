@@ -40,7 +40,7 @@ from .theme import (
     MENU_QSS,
     apply_pink_theme,
 )
-from .toolbox import CleanupDialog, ToolboxPopup, human_bytes
+from .toolbox import CleanupDialog, ScreenshotPreviewDialog, ToolboxPopup, human_bytes
 
 IS_WINDOWS = sys.platform == "win32"
 DEBUG_HIT = bool(os.environ.get("LILLY_DEBUG_HIT") or os.environ.get("PIXELCAT_DEBUG_HIT"))
@@ -991,42 +991,53 @@ class PetWindow(QWidget):
 
     def _action_screenshot_full(self) -> None:
         try:
-            path = self.helpers.capture_full(self)
+            image = self.helpers.capture_full_image(self)
         except Exception as exc:  # noqa: BLE001
             self._friendly_error("full screenshot", exc)
+            self._reassert_topmost(force=True)
             return
-        self.brain.react("pounce", "Got it!", time.monotonic(), duration=1.6)
-        self._flash_until = time.monotonic() + 0.22
-        self.update()
-        self._offer_open_folder(path)
+        self._show_screenshot_preview(image)
 
     def _action_screenshot_region(self) -> None:
         try:
-            path = self.helpers.capture_region(self)
+            image = self.helpers.capture_region_image(self)
         except Exception as exc:  # noqa: BLE001
             self._friendly_error("region screenshot", exc)
+            self._reassert_topmost(force=True)
             return
-        if path is None:
+        if image is None:
             self.brain.react("sit_look_up", "No region selected.", time.monotonic(), duration=1.6)
+            self._reassert_topmost(force=True)
             return
-        self.brain.react("pounce", "Got it!", time.monotonic(), duration=1.6)
-        self._flash_until = time.monotonic() + 0.22
-        self.update()
-        self._offer_open_folder(path)
+        self._show_screenshot_preview(image)
 
-    def _offer_open_folder(self, path: Path) -> None:
-        box = QMessageBox(self)
-        box.setWindowTitle("Lilly")
-        box.setIcon(QMessageBox.Information)
-        box.setText(f"Saved {path.name}\nCopy is on the clipboard.\nOpen the folder?")
-        apply_pink_theme(box, "QMessageBox QPushButton { text-align: center; }")
-        box.setWindowFlags(box.windowFlags() | Qt.WindowStaysOnTopHint)
-        box.addButton(QMessageBox.Yes)
-        box.addButton(QMessageBox.No)
-        box.setDefaultButton(QMessageBox.No)
-        QTimer.singleShot(5000, box.reject)
-        if box.exec() == QMessageBox.Yes:
-            self.helpers.open_screenshots_folder()
+    def _show_screenshot_preview(self, image) -> None:
+        """Let the user see the capture and choose Save or Don't save.
+
+        Lilly stays visible and top-most no matter which button is pressed.
+        """
+        self._reassert_topmost(force=True)
+        dialog = ScreenshotPreviewDialog(image, self)
+        dialog.place_near(self._cat_center_global())
+        dialog.setWindowFlags(dialog.windowFlags() | Qt.WindowStaysOnTopHint)
+        dialog.exec()
+        choice = dialog.choice
+        self._reassert_topmost(force=True)
+        if choice in ("save", "save_open"):
+            try:
+                self.helpers.save_image(image)
+            except Exception as exc:  # noqa: BLE001
+                self._friendly_error("screenshot save", exc)
+                return
+            self.brain.react("pounce", "Got it!", time.monotonic(), duration=1.6)
+            self._flash_until = time.monotonic() + 0.22
+            self.update()
+            if choice == "save_open":
+                self.helpers.open_screenshots_folder()
+                self._reassert_topmost(force=True)
+        else:
+            self.brain.react("sit_look_up", "No screenshot saved.", time.monotonic(), duration=1.6)
+            self._reassert_topmost(force=True)
 
     def _action_notes(self) -> None:
         try:

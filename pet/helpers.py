@@ -265,24 +265,35 @@ class Helpers:
                         reassert()
                 QApplication.processEvents()
 
-    def capture_full(self, pet_window=None) -> Path:
-        def work() -> Path:
-            image = self._capture_screen()
-            return self._save_image(image)
+    def save_image(self, image: QImage) -> Path:
+        """Save a captured image only after the user chooses Save."""
+        return self._save_image(image)
 
-        return self._with_cat_hidden(pet_window, work)
+    def capture_full_image(self, pet_window=None) -> QImage:
+        """Capture the screen without saving; Lilly is hidden only for the grab."""
+        return self._with_cat_hidden(pet_window, self._capture_screen)
 
-    def capture_region(self, pet_window=None) -> Path | None:
-        def work() -> Path | None:
+    def capture_region_image(self, pet_window=None) -> QImage | None:
+        """Let the user drag a region, then return the capture without saving."""
+
+        def work() -> QImage | None:
             overlay = RegionSelectOverlay()
             if overlay.exec() != QDialog.Accepted:
                 return None
             region = overlay.selection()
             QApplication.processEvents()
-            image = self._capture_screen(region)
-            return self._save_image(image)
+            return self._capture_screen(region)
 
         return self._with_cat_hidden(pet_window, work)
+
+    def capture_full(self, pet_window=None) -> Path:
+        """Compatibility helper: capture and save immediately."""
+        return self.save_image(self.capture_full_image(pet_window))
+
+    def capture_region(self, pet_window=None) -> Path | None:
+        """Compatibility helper: capture a region and save immediately."""
+        image = self.capture_region_image(pet_window)
+        return None if image is None else self.save_image(image)
 
     def open_screenshots_folder(self) -> bool:
         folder = self.screenshot_folder
